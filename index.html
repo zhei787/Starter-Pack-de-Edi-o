@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Primeiro Vídeo Viral Está a 3 Cliques de Distância</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A0A0A;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Urgency Banner */
+        .urgency-banner {
+            background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            animation: pulse 2s ease-in-out infinite;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.9; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="2" height="2" fill="white" opacity="0.1"/></svg>');
+            animation: grain 8s steps(10) infinite;
+        }
+
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 25%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 3.8em;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+            line-height: 1.1;
+        }
+
+        .hero-highlight {
+            background: #fff;
+            color: #8B5CF6;
+            padding: 5px 15px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .subheadline {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .social-proof {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #fff;
+            color: #8B5CF6;
+            padding: 25px 60px;
+            font-size: 1.4em;
+            font-weight: 800;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: none;
+        }
+
+        .cta-subtext {
+            margin-top: 20px;
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        .countdown {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .countdown-title {
+            font-size: 1em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .countdown-timer {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #fbbf24;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-dark {
+            background: #0A0A0A;
+        }
+
+        .section-gradient {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0A0A0A 100%);
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3em;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(135deg, #1a0a0a 0%, #0a0a1a 100%);
+            border: 2px solid #ef4444;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+
+        .problem-section h3 {
+            color: #ef4444;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .problem-list {
+            list-style: none;
+        }
+
+        .problem-list li {
+            font-size: 1.2em;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            border-radius: 8px;
+        }
+
+        /* Solution Section */
+        .solution-box {
+            background: linear-gradient(135deg, #0a1a0a 0%, #0a0a1a 100%);
+            border: 3px solid #10b981;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .solution-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: #fff;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .solution-box h3 {
+            color: #10b981;
+            font-size: 2em;
+            margin-bottom: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Transformation Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .timeline-number {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .timeline-content {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 15px;
+            flex-grow: 1;
+            border: 1px solid #333;
+        }
+
+        .timeline-content h4 {
+            color: #EC4899;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        /* Quick Wins */
+        .quick-wins {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .quick-win {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a1a 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #fbbf24;
+            transition: all 0.3s;
+        }
+
+        .quick-win:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(251, 191, 36, 0.3);
+        }
+
+        .quick-win-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .quick-win-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        /* Comparison Cards */
+        .vs-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 20px;
+            align-items: center;
+            margin-top: 40px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .vs-card {
+            padding: 40px;
+            border-radius: 20px;
+            min-height: 400px;
+        }
+
+        .vs-without {
+            background: linear-gradient(135deg, #2a1a1a 0%, #1a1a2a 100%);
+            border: 3px solid #ef4444;
+        }
+
+        .vs-with {
+            background: linear-gradient(135deg, #1a2a1a 0%, #1a1a2a 100%);
+            border: 3px solid #10b981;
+        }
+
+        .vs-divider {
+            font-size: 3em;
+            font-weight: 900;
+            color: #8B5CF6;
+        }
+
+        .vs-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .vs-card ul {
+            list-style: none;
+        }
+
+        .vs-card li {
+            padding: 12px 0;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        /* Price Section */
+        .price-reveal {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .price-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .old-price {
+            font-size: 2em;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-size: 4.5em;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .price-detail {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .value-stack {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .value-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-size: 1.1em;
+        }
+
+        .value-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.3em;
+            padding-top: 20px;
+        }
+
+        /* Guarantee */
+        .guarantee-section {
+            background: #1a1a1a;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 60px auto;
+            border: 4px solid #10b981;
+            text-align: center;
+            position: relative;
+        }
+
+        .guarantee-badge {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3em;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .guarantee-icon {
+            font-size: 5em;
+            margin: 30px 0 20px;
+        }
+
+        /* Scarcity Elements */
+        .scarcity-box {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            animation: shake 5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            1%, 3%, 5% { transform: translateX(-5px); }
+            2%, 4% { transform: translateX(5px); }
+        }
+
+        .scarcity-box p {
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #1a1a1a;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #8B5CF6;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            transform: translateX(10px);
+            border-left-color: #EC4899;
+        }
+
+        .faq-question {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #EC4899;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer {
+            font-size: 1.1em;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .trust-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            border: 2px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a1a2a 100%);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+        }
+
+        .final-cta-text {
+            font-size: 1.5em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.3em;
+            }
+
+            h2 {
+                font-size: 2em;
+            }
+
+            .vs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .vs-divider {
+                transform: rotate(90deg);
+                margin: 20px 0;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .new-price {
+                font-size: 3em;
+            }
+
+            .hero {
+                padding: 80px 20px 60px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .countdown-timer {
+                font-size: 1.8em;
+            }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+        ⚡ ATENÇÃO: Apenas 47 vagas restantes com esse preço promocional ⚡
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <div class="hero-eyebrow">👇 Pare de perder tempo procurando arquivos</div>
+            <h1 class="float">
+                De <span class="hero-highlight">ZERO</span> ao Seu<br>
+                Primeiro Viral em 24h
+            </h1>
+            <p class="subheadline">
+                Mais de 5.000 efeitos, transições e músicas prontos.<br>
+                <strong>Arrasta. Solta. Publica. Viraliza.</strong>
+            </p>
+            <div class="social-proof">
+                ⭐⭐⭐⭐⭐ Mais de 3.847 creators já estão usando
+            </div>
+            <a href="https://pay.kiwify.com.br/QbDPzYQ" 
+   class="cta-button" 
+   target="_blank">
+   🚀 Quero Acesso Agora
+</a>
+
+</p>
+            <p class="cta-subtext">
+                ✅ Acesso instantâneo após o pagamento<br>
+                ✅ Funciona em qualquer editor (celular ou PC)
+            </p>
+            <div class="countdown">
+                <div class="countdown-title">Oferta termina em:</div>
+                <div class="countdown-timer" id="timer">03:47:23</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-dark">
+        <div class="container">
+            <h2>Você Tá Perdendo Seguidores Enquanto Lê Isso</h2>
+            <div class="problem-section">
+                <h3>😤 Reconhece Alguma Dessas Situações?</h3>
+                <ul class="problem-list">
+                    <li>🕐 Passa 2 horas editando um vídeo de 30 segundos</li>
+                    <li>😫 Procura "efeito transição suave" pela 50ª vez no Google</li>
+                    <li>🚫 Baixa arquivos com marca d'água gigante</li>
+                    <li>😡 Vê seu concorrente viralizar com edições "simples"</li>
+                    <li>💸 Gasta R$ 30, R$ 50, R$ 80 em packs diferentes toda semana</li>
+                    <li>📉 Publica vídeo. 47 views. Sem engajamento. De novo.</li>
+                </ul>
+            </div>
+
+            <p class="section-subtitle" style="margin-top: 40px; font-size: 1.5em; color: #ef4444;">
+                <strong>A verdade dói, mas precisa ser dita:</strong><br>
+                Enquanto você procura o efeito perfeito, outro creator já publicou 5 vídeos.
+            </p>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section-gradient">
+        <div class="container">
+            <h2>A Solução Que Vai Mudar Seu Jogo</h2>
+            <div class="solution-box">
+                <div class="solution-badge">✨ SUA VIRADA COMEÇA AQUI</div>
+                <h3>Tudo Que os Grandes Creators Usam. Em Um Só Lugar.</h3>
+                <p style="text-align: center; font-size: 1.3em; margin: 30px 0; line-height: 1.7;">
+                    <strong>Imagine ter acesso ilimitado a TODOS os recursos profissionais</strong> que você precisa, organizados, sem marca d'água, prontos para usar agora.<br><br>
+                    É exatamente isso que você vai ter.
+                </p>
+            </div>
+
+            <div class="quick-wins">
+                <div class="quick-win">
+                    <div class="quick-win-icon">⚡</div>
+                    <div class="quick-win-title">10 Minutos</div>
+                    <p>É o tempo que você vai levar para editar um vídeo completo</p>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">💰</div>
+                    <div class="quick-win-title">R$ 2.000+</div>
+                    <p>Economia em packs, assinaturas e recursos que você ia comprar</p>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">🎯</div>
+                    <div class="quick-win-title">Zero Estresse</div>
+                    <p>Nunca mais perca tempo procurando arquivos na internet</p>
+                </div>
+                <div class="quick-win">
+                    <div class="quick-win-icon">🔥</div>
+                    <div class="quick-win-title">Infinito</div>
+                    <p>Use quantas vezes quiser, em quantos vídeos quiser</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation -->
+    <section class="section-dark">
+        <div class="container">
+            <h2>Sua Jornada nos Próximos 7 Dias</h2>
+            <p class="section-subtitle">Do zero absoluto aos primeiros resultados reais</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Hoje: Você Compra e Baixa Tudo</h4>
+                        <p>Em menos de 10 minutos você tem acesso a TODOS os 5.000+ arquivos organizados por categoria. Tudo salvo no seu PC ou celular.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Hoje à Noite: Seu Primeiro Vídeo Profissional</h4>
+                        <p>Você escolhe um template, adiciona suas cenas, arrasta uma transição, coloca uma música. Pronto. Seu primeiro vídeo com cara de PRODUÇÂO está feito.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Dia 2-3: Primeiros Comentários Chegando</h4>
+                        <p>"Cara, que edição massa!" / "Como você fez isso?" — Você vai começar a ver a diferença nos comentários.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h4>Dia 4-7: Seu Primeiro Vídeo de 10k+ Views</h4>
+                        <p>Algoritmo ama conteúdo bem editado. Você vai sentir a diferença no alcance e engajamento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before vs After -->
+    <section class="section-gradient">
+        <div class="container">
+            <h2>Sem o Pack vs Com o Pack</h2>
+            <p class="section-subtitle">A diferença é brutal. E você sabe disso.</p>
+            
+            <div class="vs-container">
+                <div class="vs-card vs-without">
+                    <h3 style="color: #ef4444;">❌ Sem o Pack</h3>
+                    <ul>
+                        <li>😫 3 horas para editar 1 vídeo</li>
+                        <li>🕐 Mais 2 horas procurando efeitos</li>
+                        <li>💸 R$ 50-200/mês em packs aleatórios</li>
+                        <li>🚫 Arquivos com marca d'água</li>
+                        <li>😤 Frustração de ver números baixos</li>
+                        <li>📉 200-500 views por vídeo</li>
+                        <li>⏰ Semanas para começar a monetizar</li>
+                        <li>😔 Pensando em desistir</li>
+                    </ul>
+                </div>
+
+                <div class="vs-divider">VS</div>
+
+                <div class="vs-card vs-with">
+                    <h3 style="color: #10b981;">✅ Com o Pack</h3>
+                    <ul>
+                        <li>⚡ 10-15 minutos por vídeo editado</li>
+                        <li>🎯 Tudo que você precisa em um lugar</li>
+                        <li>💰 Investimento único de R$ 47</li>
+                        <li>✨ 100% limpo, zero marca d'água</li>
+                        <li>😊 Orgulho de cada publicação</li>
+                        <li>📈 5k-50k+ views consistentes</li>
+                        <li>🚀 Primeiros ganhos em dias</li>
+                        <li>🔥 Motivado para criar mais</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
